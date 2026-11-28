@@ -104,6 +104,56 @@
   .zaglavlje a { color: var(--tekst); text-decoration: underline; text-decoration-color: rgba(255,255,255,.35); text-underline-offset: 3px; }
   .zaglavlje a:hover { color: var(--narandzasta); }
 
+  .alat li a { color: var(--narandzasta); text-underline-offset: 3px; }
+
+  /* ---------- TROUGAO: isti račun kao alat u aplikaciji ---------- */
+  .trougao { padding: 56px 24px 0; scroll-margin-top: 20px; }
+  .tr-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: center; max-width: 940px; margin: 0 auto;
+    padding: 22px; border: 1.5px solid rgba(255,255,255,.4); background: rgba(8,17,31,.35); }
+  .tr-crtez svg { display: block; width: 100%; height: auto; }
+  #tr-svg .poz { fill: none; stroke: rgba(255,255,255,.14); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  #tr-svg .str { fill: none; stroke: var(--tekst); stroke-width: 3; stroke-linecap: round; }
+  #tr-svg .ug { fill: none; stroke: var(--narandzasta); stroke-width: 1.5; }
+  #tr-svg .vis { stroke: #42a5f5; stroke-width: 2; stroke-linecap: round; opacity: .6; }
+  #tr-svg text { font: 600 15px Barlow, sans-serif; fill: var(--tekst); }
+  #tr-svg .slovo { font-size: 19px; font-weight: 700; }
+  #tr-svg [data-p] { cursor: pointer; }
+  #tr-svg .ugt { fill: var(--narandzasta); }
+  #tr-svg .vist { fill: #42a5f5; opacity: .85; font-size: 13px; }
+  #tr-svg .vist .slovo { font-size: 16px; }
+  .tr-anim .str { stroke-dasharray: 1; stroke-dashoffset: 1; animation: trCrtaj 1.2s ease-out forwards; }
+  .tr-anim .vred { opacity: 0; animation: trPojavi .4s ease .9s forwards; }
+  @keyframes trCrtaj { to { stroke-dashoffset: 0; } }
+  @keyframes trPojavi { to { opacity: 1; } }
+
+  .tr-kolone { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  .tr-naslov { font: 400 12px var(--mono); color: var(--kota); letter-spacing: 1px; text-transform: uppercase; }
+  .tr-red { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 2px 4px 2px 12px; border: 2px solid transparent;
+    border-radius: 12px; background: rgba(255,255,255,.94); cursor: text; }
+  .tr-red:focus-within { box-shadow: 0 0 0 2px var(--narandzasta); }
+  .tr-red.greska { border-color: #e53935; }
+  .tr-red b { width: 14px; flex: 0 0 auto; font: 700 18px Barlow; color: var(--nacrt); }
+  .tr-red input { flex: 1; width: 100%; min-width: 0; padding: 9px 0; border: 0; outline: 0; background: none;
+    font: 600 18px Barlow; color: #0b1626; }
+  .tr-red .jed { flex: 0 0 auto; font-size: 14px; color: #6b7a90; }
+  .tr-red .x { flex: 0 0 auto; width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer;
+    font-size: 20px; line-height: 1; color: #8a97a8; visibility: hidden; }
+  .tr-red.ima .x { visibility: visible; }
+  .tr-red.fiks { background: rgba(255,255,255,.7); cursor: default; }
+  .tr-greska { min-height: 24px; margin: 10px 0 0; font-size: 16px; color: #ff8a80; }
+  .tr-dugmad { display: flex; gap: 10px; margin-top: 6px; }
+  .tr-dugmad button { padding: 12px 22px; border-radius: 999px; cursor: pointer; font: 700 18px var(--naslov); letter-spacing: 1.2px; text-transform: uppercase; }
+  .tr-racunaj { flex: 1; border: 0; background: var(--narandzasta); color: #1a1205; }
+  .tr-obrisi { border: 1.5px solid rgba(255,255,255,.5); background: none; color: var(--tekst); }
+  .tr-rez { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+  .tr-rez div { min-width: 0; padding: 8px 10px; border: 1px solid rgba(255,255,255,.3); font: 400 15px var(--mono); overflow-wrap: anywhere; }
+  .tr-rez b { display: block; font-size: 11px; font-weight: 400; color: var(--kota); letter-spacing: 1px; text-transform: uppercase; }
+  @media (max-width: 760px) {
+    .trougao { padding: 46px 10px 0; }
+    .tr-panel { grid-template-columns: 1fr; gap: 10px; padding: 14px; }
+    .tr-rez div { padding: 6px 8px; font-size: 13px; }
+  }
+
   /* pojavljivanje pri listanju */
   .js .pojava { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
   .js .pojava.vidljivo { opacity: 1; transform: none; }
@@ -111,6 +161,7 @@
     html { scroll-behavior: auto; }
     .js .pojava { opacity: 1; transform: none; transition: none; }
     .slike img { transition: none; }
+    .tr-anim .str, .tr-anim .vred { animation: none; stroke-dashoffset: 0; opacity: 1; }
   }
 
   /* telefon: slika cevi iznad teksta */
@@ -169,7 +220,7 @@
       <div class="alat pojava"><span class="br">01</span><h3>Offsets</h3><ul>
         <li>Offsets and rolling offsets with a 3D drawing</li>
         <li>Parallel pipes: spacing and cut points</li>
-        <li>Triangle solver and formula reference</li></ul></div>
+        <li><a href="#trougao">Triangle solver</a> and formula reference</li></ul></div>
       <div class="alat pojava"><span class="br">02</span><h3>Elbows and cuts</h3><ul>
         <li>Cut any angle from a 90° elbow</li>
         <li>Wraparound templates: miter, branch, cone, transitions, flange bolts and more</li></ul></div>
@@ -187,6 +238,42 @@
         <li>Welding / Offsets 3D with cut list</li>
         <li>No ads, one-time purchase</li></ul></div>
     </div>
+
+    <section class="trougao" id="trougao">
+      <div class="pojava">
+        <h2>Try it. <em>Triangle</em> solver.</h2>
+        <p class="pod">Right triangle. Enter any two values.</p>
+        <div class="prekidac"><div role="group" aria-label="Units">
+          <button type="button" data-j="mm" aria-pressed="false">mm</button>
+          <button type="button" data-j="in" aria-pressed="true">inch</button>
+        </div></div>
+      </div>
+      <div class="tr-panel pojava" id="tr-panel">
+        <div class="tr-crtez"><svg id="tr-svg" viewBox="0 0 400 280" role="img" aria-label="Right triangle with sides a, b, c and angles α, β"></svg></div>
+        <div class="tr-unos">
+          <div class="tr-kolone">
+            <div class="tr-naslov">Sides</div>
+            <div class="tr-naslov">Angles</div>
+            <label class="tr-red"><b>a</b><input id="tr-a" inputmode="decimal" autocomplete="off" aria-label="Side a"><span class="jed tr-jd">mm</span><button type="button" class="x" aria-label="Clear a">×</button></label>
+            <label class="tr-red"><b>α</b><input id="tr-alfa" inputmode="decimal" autocomplete="off" aria-label="Angle α"><span class="jed">°</span><button type="button" class="x" aria-label="Clear α">×</button></label>
+            <label class="tr-red"><b>b</b><input id="tr-b" inputmode="decimal" autocomplete="off" aria-label="Side b"><span class="jed tr-jd">mm</span><button type="button" class="x" aria-label="Clear b">×</button></label>
+            <label class="tr-red"><b>β</b><input id="tr-beta" inputmode="decimal" autocomplete="off" aria-label="Angle β"><span class="jed">°</span><button type="button" class="x" aria-label="Clear β">×</button></label>
+            <label class="tr-red"><b>c</b><input id="tr-c" inputmode="decimal" autocomplete="off" aria-label="Hypotenuse c"><span class="jed tr-jd">mm</span><button type="button" class="x" aria-label="Clear c">×</button></label>
+            <div class="tr-red fiks"><b>γ</b><input value="90°" readonly tabindex="-1" aria-label="Angle γ"></div>
+          </div>
+          <p class="tr-greska" id="tr-greska" role="alert"></p>
+          <div class="tr-dugmad">
+            <button type="button" class="tr-racunaj" id="tr-racunaj">Calculate</button>
+            <button type="button" class="tr-obrisi" id="tr-obrisi">Clear</button>
+          </div>
+          <div class="tr-rez">
+            <div><b>Area</b><span id="tr-p">—</span></div>
+            <div><b>Perimeter</b><span id="tr-o">—</span></div>
+            <div><b>Height h</b><span id="tr-h">—</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <ul class="cinjenice pojava">
       <li>No account, no sign-up</li>
@@ -207,13 +294,298 @@
 </main>
 
 <script>
+  /*
+   * Trougao: isti račun i ista pravila kao TrigonometryActivity u aplikaciji. Računa se iz poslednje
+   * dve ručno unete vrednosti (posle računa su sva polja puna, pa bez reda unosa promena c bi se
+   * računala iz starih a i b), dva ugla ne idu u par, α + β se proverava samo kad su oba menjana.
+   * Crtež je skica kao u aplikaciji (3:4, 4:4 ili 4:3), ne razmera.
+   */
+  function trougao() {
+    var POLJA = ['a', 'b', 'c', 'alfa', 'beta'];
+    var UGAO = { alfa: true, beta: true };
+    var PORUKE = {
+      unos: 'Invalid input. Check the values.',
+      malo: 'Enter at least two known values (sides and/or angles).',
+      zbir: 'Angles α and β must add up to exactly 90°.',
+      alfa: 'Angle α must be between 0° and 90°.',
+      beta: 'Angle β must be between 0° and 90°.',
+      strana: 'A side must be greater than zero.',
+      hipA: 'Side a must be shorter than hypotenuse c.',
+      hipB: 'Side b must be shorter than hypotenuse c.'
+    };
+    var RAD = Math.PI / 180;
+    var el = {}, red = {};
+    POLJA.forEach(function (p) { el[p] = document.getElementById('tr-' + p); red[p] = el[p].closest('.tr-red'); });
+    var svg = document.getElementById('tr-svg');
+    var greska = document.getElementById('tr-greska');
+    var izlaz = { p: document.getElementById('tr-p'), o: document.getElementById('tr-o'), h: document.getElementById('tr-h') };
+
+    var inch = false;
+    var redUnosa = [], menjano = {}, rezultat = null;
+    // Tačna mera (u mm) uz tekst koji je program upisao: posle prebacivanja u inč u polju stoji
+    // 11.811, a ugao iz toga bi skočio sa 36.87° na 36.86° iako se trougao nije promenio.
+    var tacno = {}, upisano = {};
+    var sGreskom = {}, tajmer = null;
+
+    function fmt(v, d) { var s = v.toFixed(d); return d > 0 ? s.replace(/\.?0+$/, '') : s; }
+    function broj(v) { return fmt(v, inch ? 3 : 2); }
+    function duz(v) { return broj(v) + (inch ? '"' : ' mm'); }
+    function ugao(v) { return fmt(v, 2) + '°'; }
+
+    // Inč se piše i kao razlomak: 3/4, 1 1/2, 1-1/2.
+    function citajBroj(t) {
+      t = t.replace(/[°"]/g, '').replace(/,/g, '.').trim();
+      if (!t) return null;
+      if (/^(\d+\.?\d*|\.\d+)$/.test(t)) return parseFloat(t);
+      var m = t.match(/^(?:(\d+)[\s-]+)?(\d+)\/(\d+)$/);
+      if (m && +m[3] > 0) return (m[1] ? +m[1] : 0) + m[2] / m[3];
+      return NaN;
+    }
+    function procitaj(p) {
+      var t = el[p].value;
+      if (!UGAO[p] && t === upisano[p] && tacno[p] != null) return inch ? tacno[p] / 25.4 : tacno[p];
+      return citajBroj(t);
+    }
+    function upisi(p, tekst, mm) {
+      el[p].value = tekst; upisano[p] = tekst; tacno[p] = mm;
+      red[p].classList.toggle('ima', tekst !== '');
+    }
+
+    function promena(p) {
+      greska.textContent = '';
+      ocistiGresku(p);
+      var i = redUnosa.indexOf(p);
+      if (i >= 0) redUnosa.splice(i, 1);
+      if (el[p].value.trim() === '') delete menjano[p]; else { redUnosa.push(p); menjano[p] = true; }
+      red[p].classList.toggle('ima', el[p].value !== '');
+      crtaj(false);
+    }
+
+    function izAB(a, b) { var al = Math.atan(a / b) / RAD; return { a: a, b: b, c: Math.sqrt(a * a + b * b), alfa: al, beta: 90 - al }; }
+    function izAC(a, c) { var al = Math.asin(a / c) / RAD; return { a: a, b: Math.sqrt(c * c - a * a), c: c, alfa: al, beta: 90 - al }; }
+    function izBC(b, c) { var be = Math.asin(b / c) / RAD; return { a: Math.sqrt(c * c - b * b), b: b, c: c, alfa: 90 - be, beta: be }; }
+    function izAAlfa(a, al) { return { a: a, b: a / Math.tan(al * RAD), c: a / Math.sin(al * RAD), alfa: al, beta: 90 - al }; }
+    function izBAlfa(b, al) { return { a: b * Math.tan(al * RAD), b: b, c: b / Math.cos(al * RAD), alfa: al, beta: 90 - al }; }
+    function izCAlfa(c, al) { return { a: c * Math.sin(al * RAD), b: c * Math.cos(al * RAD), c: c, alfa: al, beta: 90 - al }; }
+
+    function Greska(poruka, polja) { this.poruka = poruka; this.polja = polja; }
+
+    function izracunaj() {
+      try {
+        var v = {};
+        POLJA.forEach(function (p) {
+          var x = procitaj(p);
+          if (x !== null && isNaN(x)) throw new Greska(PORUKE.unos, [p]);
+          if (x !== null) v[p] = x;
+        });
+        if ('alfa' in v && 'beta' in v && menjano.alfa && menjano.beta && Math.abs(v.alfa + v.beta - 90) > 0.01)
+          throw new Greska(PORUKE.zbir, ['alfa', 'beta']);
+
+        var redosled = redUnosa.slice().reverse().filter(function (p) { return p in v; })
+          .concat(POLJA.filter(function (p) { return p in v && redUnosa.indexOf(p) < 0; }));
+        var par = null;
+        for (var i = 0; i < redosled.length && !par; i++)
+          for (var j = i + 1; j < redosled.length; j++)
+            if (!(UGAO[redosled[i]] && UGAO[redosled[j]])) { par = [redosled[i], redosled[j]]; break; }
+        // Trepnu prazna polja: tu fali unos.
+        if (!par) throw new Greska(PORUKE.malo, POLJA.filter(function (p) { return !(p in v); }));
+
+        par.forEach(function (p) {
+          var x = v[p];
+          if (p === 'alfa' && (x <= 0 || x >= 90)) throw new Greska(PORUKE.alfa, [p]);
+          if (p === 'beta' && (x <= 0 || x >= 90)) throw new Greska(PORUKE.beta, [p]);
+          if (!UGAO[p] && x <= 0) throw new Greska(PORUKE.strana, [p]);
+        });
+
+        var r;
+        switch (par.slice().sort().join(',')) {
+          case 'a,b': r = izAB(v.a, v.b); break;
+          case 'a,c':
+            if (v.a >= v.c) throw new Greska(PORUKE.hipA, ['a', 'c']);
+            r = izAC(v.a, v.c); break;
+          case 'b,c':
+            if (v.b >= v.c) throw new Greska(PORUKE.hipB, ['b', 'c']);
+            r = izBC(v.b, v.c); break;
+          case 'a,alfa': r = izAAlfa(v.a, v.alfa); break;
+          case 'alfa,b': r = izBAlfa(v.b, v.alfa); break;
+          case 'a,beta': r = izAAlfa(v.a, 90 - v.beta); break;
+          case 'b,beta': r = izBAlfa(v.b, 90 - v.beta); break;
+          case 'alfa,c': r = izCAlfa(v.c, v.alfa); break;
+          default: r = izCAlfa(v.c, 90 - v.beta);
+        }
+        prikazi(r);
+        menjano = {};
+      } catch (g) {
+        if (!(g instanceof Greska)) throw g;
+        greska.textContent = g.poruka;
+        trepni(g.polja);
+        if (navigator.vibrate) navigator.vibrate(40);
+      }
+    }
+
+    function prikazi(r) {
+      var k = inch ? 25.4 : 1;
+      upisi('a', broj(r.a), r.a * k);
+      upisi('b', broj(r.b), r.b * k);
+      upisi('c', broj(r.c), r.c * k);
+      // ° stoji iza polja, pa ne ide i u broj.
+      upisi('alfa', fmt(r.alfa, 2), null);
+      upisi('beta', fmt(r.beta, 2), null);
+      izlaz.p.textContent = broj(r.a * r.b / 2) + (inch ? ' in²' : ' mm²');
+      izlaz.o.textContent = duz(r.a + r.b + r.c);
+      izlaz.h.textContent = duz(r.a * r.b / r.c);
+      rezultat = r;
+      greska.textContent = '';
+      ocistiSveGreske();
+      crtaj(true);
+    }
+
+    function obrisi() {
+      POLJA.forEach(function (p) { upisi(p, '', null); });
+      redUnosa = []; menjano = {}; rezultat = null;
+      izlaz.p.textContent = izlaz.o.textContent = izlaz.h.textContent = '—';
+      greska.textContent = '';
+      ocistiSveGreske();
+      crtaj(true);
+    }
+
+    // Okvir trepne pa ostane crven dok se to polje ne ispravi, isti broj i takt kao u aplikaciji.
+    function trepni(polja) {
+      clearInterval(tajmer);
+      polja.forEach(function (p) { sGreskom[p] = true; });
+      var korak = 0;
+      function korakTreptaja() {
+        var jos = polja.filter(function (p) { return sGreskom[p]; });
+        jos.forEach(function (p) { red[p].classList.toggle('greska', korak % 2 === 0); });
+        korak++;
+        if (korak >= 12) { clearInterval(tajmer); jos.forEach(function (p) { red[p].classList.add('greska'); }); }
+      }
+      korakTreptaja();
+      tajmer = setInterval(korakTreptaja, 180);
+    }
+    function ocistiGresku(p) { if (sGreskom[p]) { delete sGreskom[p]; red[p].classList.remove('greska'); } }
+    function ocistiSveGreske() { clearInterval(tajmer); POLJA.forEach(ocistiGresku); }
+
+    // Pri promeni jedinice stranice se prevode, uglovi ostaju; rezultat se računa ponovo.
+    function jedinica(uInc) {
+      if (uInc !== inch) {
+        var mm = {};
+        ['a', 'b', 'c'].forEach(function (p) {
+          var x = procitaj(p);
+          if (x !== null && !isNaN(x)) mm[p] = inch ? x * 25.4 : x;
+        });
+        inch = uInc;
+        Object.keys(mm).forEach(function (p) { upisi(p, broj(inch ? mm[p] / 25.4 : mm[p]), mm[p]); });
+      }
+      document.querySelectorAll('.tr-jd').forEach(function (s) { s.textContent = inch ? 'in' : 'mm'; });
+      if (rezultat) izracunaj(); else crtaj(false);
+    }
+
+    function crtaj(anim) {
+      function vrednost(p) { var x = procitaj(p); return x === null || isNaN(x) ? 0 : x; }
+      var A = vrednost('a'), B = vrednost('b'), C = vrednost('c');
+      // Za oblik i stepene trebaju obe katete; dopunjuju se iz bilo koje dve stranice.
+      var noge = A > 0 && B > 0 ? [A, B]
+        : A > 0 && C > A ? [A, Math.sqrt(C * C - A * A)]
+        : B > 0 && C > B ? [Math.sqrt(C * C - B * B), B] : null;
+      var al = noge ? Math.atan(noge[0] / noge[1]) / RAD : null;
+      var ka = noge ? noge[0] : 3, kb = noge ? noge[1] : 4;
+      var ja = Math.abs(ka - kb) < 0.001 ? 4 : ka < kb ? 3 : 4;
+      var jb = Math.abs(ka - kb) < 0.001 ? 4 : ka < kb ? 4 : 3;
+
+      // C je pravi ugao dole levo, A desno (α), B gore (β): a uspravna, b vodoravna.
+      var s = Math.min(290 / jb, 200 / ja);
+      var cx = 70 + (290 - jb * s) / 2, cy = 30 + (200 + ja * s) / 2;
+      var ax = cx + jb * s, ay = cy, bx = cx, by = cy - ja * s;
+      function t(v) { return v.toFixed(1); }
+      function linija(x1, y1, x2, y2, klasa) { return '<path class="' + klasa + '" pathLength="1" d="M' + t(x1) + ' ' + t(y1) + 'L' + t(x2) + ' ' + t(y2) + '"/>'; }
+      function luk(px, py, v1x, v1y, v2x, v2y, r) {
+        var l1 = Math.hypot(v1x, v1y), l2 = Math.hypot(v2x, v2y);
+        v1x /= l1; v1y /= l1; v2x /= l2; v2y /= l2;
+        var smer = v1x * v2y - v1y * v2x > 0 ? 1 : 0;
+        return '<path class="ug" d="M' + t(px + v1x * r) + ' ' + t(py + v1y * r) + 'A' + r + ' ' + r + ' 0 0 ' + smer + ' ' + t(px + v2x * r) + ' ' + t(py + v2y * r) + '"/>';
+      }
+      function natpis(x, y, ugaoRot, sidro, klasa, p, slovo, vred) {
+        return '<text x="' + t(x) + '" y="' + t(y) + '" text-anchor="' + sidro + '"' + (klasa ? ' class="' + klasa + '"' : '') +
+          (ugaoRot ? ' transform="rotate(' + t(ugaoRot) + ' ' + t(x) + ' ' + t(y) + ')"' : '') + (p ? ' data-p="' + p + '"' : '') + '>' +
+          '<tspan class="slovo">' + slovo + '</tspan>' + (vred ? '<tspan dx="7">' + vred + '</tspan>' : '') + '</text>';
+      }
+
+      var g = '';
+      g += '<path class="poz" d="M' + t(ax) + ' ' + t(ay) + 'L' + t(bx) + ' ' + t(by) + 'L' + t(cx) + ' ' + t(cy) + 'Z"/>';
+
+      // Visina na hipotenuzu: kreće tek iza kvadratića pravog ugla, da ga ne seče.
+      var abx = ax - bx, aby = ay - by;
+      var k = ((cx - bx) * abx + (cy - by) * aby) / (abx * abx + aby * aby);
+      var fx = bx + k * abx, fy = by + k * aby;
+      var hx = fx - cx, hy = fy - cy, hl = Math.hypot(hx, hy), ux = hx / hl, uy = hy / hl;
+      var izlazH = 14 / Math.max(Math.abs(ux), Math.abs(uy)) + 3;
+      var sx = cx + ux * izlazH, sy = cy + uy * izlazH;
+      var hDeg = Math.atan2(uy, ux) / RAD;
+      if (hDeg > 90 || hDeg < -90) hDeg += 180;
+      var mx = (sx + fx) / 2 + Math.sin(hDeg * RAD) * 7, my = (sy + fy) / 2 - Math.cos(hDeg * RAD) * 7;
+      g += '<g class="vred">' + linija(sx, sy, fx, fy, 'vis') +
+        natpis(mx, my, hDeg, 'middle', 'vist', null, 'h', A > 0 && B > 0 && C > 0 ? duz(A * B / C) : '') + '</g>';
+
+      // Pravi ugao i lukovi α, β
+      g += '<g class="vred"><path class="ug" d="M' + t(cx + 14) + ' ' + t(cy) + 'L' + t(cx + 14) + ' ' + t(cy - 14) + 'L' + t(cx) + ' ' + t(cy - 14) + '"/>' +
+        luk(ax, ay, -1, 0, bx - ax, by - ay, 30) + luk(bx, by, 0, 1, ax - bx, ay - by, 30) + '</g>';
+
+      // Stranice se iscrtavaju iz temena, kao u aplikaciji.
+      g += linija(ax, ay, bx, by, 'str') + linija(bx, by, cx, cy, 'str') + linija(cx, cy, ax, ay, 'str');
+
+      // Natpisi stranica: a uz levu stranicu, b ispod, c spolja uz hipotenuzu.
+      g += natpis(cx - 14, (cy + by) / 2, -90, 'middle', '', 'a', 'a', A > 0 ? duz(A) : '');
+      g += natpis((cx + ax) / 2, cy + 30, 0, 'middle', '', 'b', 'b', B > 0 ? duz(B) : '');
+      var cl = Math.hypot(abx, aby), dx = abx / cl, dy = aby / cl;
+      g += natpis((ax + bx) / 2 + dy * 10, (ay + by) / 2 - dx * 10, Math.atan2(dy, dx) / RAD, 'middle', '', 'c', 'c', C > 0 ? duz(C) : '');
+
+      // α u jednom redu uz osnovicu; kad je trougao visok (4:3), ispod je visina h, pa ide u dva reda.
+      var alT = al !== null ? ugao(al) : '', beT = al !== null ? ugao(90 - al) : '';
+      if (ja > jb) {
+        g += natpis(ax - 40, ay - 9, 0, 'end', 'ugt', 'alfa', '', alT) + natpis(ax - 40, ay - 29, 0, 'end', 'ugt', 'alfa', 'α', '');
+      } else {
+        g += natpis(ax - 44, ay - 9, 0, 'end', 'ugt', 'alfa', 'α', alT);
+      }
+      // β ispod luka, dovoljno nisko da tekst stane između stranice a i hipotenuze; kod visokog
+      // trougla tu je već h, pa ide spolja, levo od temena.
+      if (ja > jb) g += natpis(bx - 12, by + 14, 0, 'end', 'ugt', 'beta', 'β', beT);
+      else g += natpis(bx + 8, by + 94 / (jb / ja) + 4, 0, 'start', 'ugt', 'beta', 'β', beT);
+
+      svg.innerHTML = g;
+      svg.classList.remove('tr-anim');
+      if (anim) { void svg.getBoundingClientRect(); svg.classList.add('tr-anim'); }
+    }
+
+    POLJA.forEach(function (p) {
+      el[p].addEventListener('input', function () { promena(p); });
+      el[p].addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); el[p].blur(); izracunaj(); } });
+      red[p].querySelector('.x').addEventListener('click', function (e) { e.preventDefault(); el[p].value = ''; promena(p); });
+    });
+    document.getElementById('tr-racunaj').addEventListener('click', function () {
+      if (document.activeElement) document.activeElement.blur();
+      izracunaj();
+    });
+    document.getElementById('tr-obrisi').addEventListener('click', obrisi);
+    // Dodir na slovo na crtežu prebacuje na to polje.
+    svg.addEventListener('click', function (e) {
+      var n = e.target.closest('[data-p]');
+      if (n) el[n.getAttribute('data-p')].focus();
+    });
+    crtaj(false);
+
+    return { jedinica: jedinica, pokazi: function () { crtaj(true); } };
+  }
+
   // Inč za SAD, Kanadu i Liberiju, mm za ostale
   (function () {
     var koren = document.getElementById('jedinice');
     var dugmad = koren.querySelectorAll('.prekidac button');
+    var tr = trougao();
     function postavi(j) {
       koren.classList.toggle('jedinice-mm', j === 'mm');
       dugmad.forEach(function (d) { d.setAttribute('aria-pressed', d.dataset.j === j ? 'true' : 'false'); });
+      tr.jedinica(j === 'in');
     }
     var jezik = (navigator.language || 'en-US').toUpperCase();
     postavi(/-(US|CA|LR)$/.test(jezik) ? 'in' : 'mm');
@@ -222,7 +594,12 @@
     var delovi = document.querySelectorAll('.pojava');
     if (!('IntersectionObserver' in window)) { delovi.forEach(function (e) { e.classList.add('vidljivo'); }); return; }
     var p = new IntersectionObserver(function (ulazi) {
-      ulazi.forEach(function (u) { if (u.isIntersecting) { u.target.classList.add('vidljivo'); p.unobserve(u.target); } });
+      ulazi.forEach(function (u) {
+        if (!u.isIntersecting) return;
+        u.target.classList.add('vidljivo');
+        p.unobserve(u.target);
+        if (u.target.id === 'tr-panel') tr.pokazi();
+      });
     }, { threshold: 0.12 });
     delovi.forEach(function (e) { p.observe(e); });
   })();
