@@ -4,8 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MMMT PipeWorks: Piping Tools</title>
-<meta name="description" content="Pipe fitter tools for Android: offsets, elbow cuts, pipe dimensions, wraparound templates. Made by a pipe fitter for pipe fitters.">
+<meta name="description" content="Pipefitter app for Android: rolling offsets, elbow cutting, wraparound templates, ASME and EN pipe dimensions. Free right triangle solver on this page.">
 <meta name="theme-color" content="#08111f">
+<link rel="canonical" href="https://mmmtstudio.github.io/">
+<!-- Opis za Google i AI pretrage. Kad aplikacija izađe na Play: dodati "installUrl" i "sameAs" sa Play linkom. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mmmtstudio.github.io/#studio",
+      "name": "MMMT Studio",
+      "url": "https://mmmtstudio.github.io/",
+      "logo": "https://mmmtstudio.github.io/icon.png",
+      "email": "mmmt.studio.support@gmail.com"
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://mmmtstudio.github.io/#app",
+      "name": "MMMT PipeWorks: Piping Tools",
+      "alternateName": "PipeWorks",
+      "url": "https://mmmtstudio.github.io/",
+      "image": "https://mmmtstudio.github.io/icon.png",
+      "operatingSystem": "Android",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "Pipefitter toolkit made by a pipe fitter, for pipe fitters, welders and installers. Pipe offsets and rolling offsets, elbow cutting, wraparound templates, pipe and fitting dimensions (ASME and EN), pipe flow and hydronic heating, with 2D and 3D drawings. mm and inch.",
+      "featureList": [
+        "Pipe offset and rolling offset calculator with 3D drawing",
+        "Parallel pipe calculator: spacing and cut points",
+        "Right triangle solver and formula reference",
+        "Elbow cutting: cut any angle from a 90° elbow",
+        "Wraparound templates: miter cut, segmented elbow, branch (T and Y), pipe into elbow",
+        "Cone and reducer, rectangular and round to rectangle transition patterns",
+        "Flange bolt hole layout, screw flight, sphere from segments",
+        "Holes around a pipe or tank, hole grid on a plate",
+        "Pipe, elbow, tee, reducer, cap and flange dimensions: ASME B36.10, B36.19, B16.9, B16.5, EN 10220, EN 10253, EN 1092-1",
+        "Reducer cutting: where to cut a reducer to get a smaller size",
+        "Pipe flow, heating circuit, radiator and floor heating calculations",
+        "Expansion vessel per EN 12828, pressure test for water, oil and air",
+        "Notes, bill of materials, unit converter, work hours log",
+        "Pro: Pipe Bending 3D, Pipe Spool 3D with cut list, bent offsets, 1:1 PDF templates"
+      ],
+      "inLanguage": ["en", "sr", "bs", "hr", "de", "ro", "es", "fr", "pt", "it", "ru", "tr"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@id": "https://mmmtstudio.github.io/#studio" },
+      "publisher": { "@id": "https://mmmtstudio.github.io/#studio" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://mmmtstudio.github.io/#trougao",
+      "name": "Right triangle solver for pipe fitters",
+      "url": "https://mmmtstudio.github.io/#trougao",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Enter any two values of a right triangle (sides or angles) and get the rest: sides, angles, area, perimeter and height on the hypotenuse. mm or inch, fractions accepted.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@id": "https://mmmtstudio.github.io/#studio" }
+    }
+  ]
+}
+</script>
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -104,7 +164,25 @@
   .zaglavlje a { color: var(--tekst); text-decoration: underline; text-decoration-color: rgba(255,255,255,.35); text-underline-offset: 3px; }
   .zaglavlje a:hover { color: var(--narandzasta); }
 
-  .alat li a { color: var(--narandzasta); text-underline-offset: 3px; }
+  .alat a { color: var(--narandzasta); text-underline-offset: 3px; }
+
+  /* Kartica se otvara na klik; tekst je u stranici i kad je zatvorena, pa ga pretrage čitaju. */
+  .alati { align-items: start; }
+  .alat summary { display: block; list-style: none; cursor: pointer; }
+  .alat summary::-webkit-details-marker { display: none; }
+  .alat summary:focus-visible { outline: 2px solid var(--narandzasta); outline-offset: 6px; }
+  .alat .vise { display: inline-block; margin-top: 12px; font: 600 14px var(--mono); color: var(--narandzasta); letter-spacing: .5px; }
+  .alat .vise::after { content: "Details +"; }
+  .alat[open] .vise::after { content: "Close −"; }
+  .alat summary:hover .vise { text-decoration: underline; text-underline-offset: 3px; }
+  .alat[open] { border-color: rgba(255,255,255,.75); background: rgba(8,17,31,.55); }
+  .alat.pro[open] { border-color: var(--narandzasta); }
+  .detalji { margin-top: 14px; padding-top: 4px; border-top: 1px dashed rgba(255,255,255,.3); }
+  .detalji h4 { margin: 14px 0 3px; font: 700 18px var(--naslov); letter-spacing: .6px; text-transform: uppercase; }
+  .detalji p { margin: 0; color: var(--siv); font-size: 16px; }
+  .detalji p + p { margin-top: 4px; }
+  .detalji .f { display: block; margin-top: 4px; font: 400 14px var(--mono); color: var(--kota); }
+  .detalji ul { margin-top: 4px; font-size: 16px; }
 
   /* ---------- TROUGAO: isti račun kao alat u aplikaciji ---------- */
   .trougao { padding: 56px 24px 0; scroll-margin-top: 20px; }
@@ -217,26 +295,107 @@
     </div>
 
     <div class="alati">
-      <div class="alat pojava"><span class="br">01</span><h3>Offsets</h3><ul>
+      <details class="alat pojava" id="offsets"><summary><span class="br">01</span><h3>Offsets</h3><ul>
         <li>Offsets and rolling offsets with a 3D drawing</li>
         <li>Parallel pipes: spacing and cut points</li>
-        <li><a href="#trougao">Triangle solver</a> and formula reference</li></ul></div>
-      <div class="alat pojava"><span class="br">02</span><h3>Elbows and cuts</h3><ul>
+        <li>Triangle solver and formula reference</li></ul><span class="vise"></span></summary>
+        <div class="detalji">
+          <h4>Pipe offset and rolling offset</h4>
+          <p>Offset in one plane or rolling offset in two planes. The outlet can be in line with the inlet, vertical, or square to it. Also two elbows welded together with no pipe between.</p>
+          <p>Enter: angle, run A, height H, side shift B, pipe size. Get: travel T, pipe between the elbows, elbow take-out and roll θ, on a 3D drawing.</p>
+          <h4>Parallel pipes</h4>
+          <p>Two pipes at spacing H turn by the same angle. Get the shift of the second elbow, seam to seam or apex to apex, take-outs and the clear gap between the pipes.</p>
+          <span class="f">B = H × tan(α/2)</span>
+          <h4>Triangle solver</h4>
+          <p>Any two values of a right triangle give the rest: sides, angles, area, perimeter and height. <a href="#trougao">Try it on this page.</a></p>
+          <h4>Formula reference</h4>
+          <p>The formulas behind the tools, explained with worked examples.</p>
+        </div></details>
+      <details class="alat pojava" id="elbows"><summary><span class="br">02</span><h3>Elbows and cuts</h3><ul>
         <li>Cut any angle from a 90° elbow</li>
-        <li>Wraparound templates: miter, branch, cone, transitions, flange bolts and more</li></ul></div>
-      <div class="alat pojava"><span class="br">03</span><h3>Dimensions</h3><ul>
+        <li>Wraparound templates: miter, branch, cone, transitions, flange bolts and more</li></ul><span class="vise"></span></summary>
+        <div class="detalji">
+          <h4>Elbow cutting</h4>
+          <p>Cut a 90° elbow to any angle. Enter pipe size, elbow type (EN or ASME: 1D, 1.5D, 2D, 3D, 5D) and angle. Get three arcs to measure on the elbow: outer, center and inner.</p>
+          <span class="f">L<sub>out</sub> = α × (R + D/2)</span>
+          <h4>Wraparound templates</h4>
+          <p>Enter the sizes, get a table of points around the pipe and a drawing to wrap around the pipe or mark on sheet metal.</p>
+          <ul>
+            <li>Miter cut at any angle</li>
+            <li>Segmented elbow: end and middle segment</li>
+            <li>Branch: T or Y joint</li>
+            <li>Pipe into elbow</li>
+            <li>Cone and reducer, with or without a trammel</li>
+            <li>Rectangular transition, concentric or eccentric</li>
+            <li>Round to rectangle transition</li>
+            <li>Flange bolt holes: angle and chord between holes</li>
+            <li>Screw flight</li>
+            <li>Sphere from segments</li>
+            <li>Holes around a pipe or tank: arc and chord from axis 0</li>
+            <li>Hole grid on a plate: spacing and edge distances</li>
+          </ul>
+          <p>Pro prints every template 1:1 as a PDF.</p>
+        </div></details>
+      <details class="alat pojava" id="dimensions"><summary><span class="br">03</span><h3>Dimensions</h3><ul>
         <li>Pipe, elbow, tee, reducer, cap, flange</li>
-        <li>EN and ASME standards</li></ul></div>
-      <div class="alat pojava"><span class="br">04</span><h3>Flow and heating</h3><ul>
+        <li>EN and ASME standards</li></ul><span class="vise"></span></summary>
+        <div class="detalji">
+          <h4>Pipe</h4>
+          <p>Wall thickness and inside Ø. ASME B36.10 / B36.19 schedules, EN 10220, EN 10255.</p>
+          <h4>Fittings</h4>
+          <p>Elbows, tees (equal and reducing), reducers (concentric and eccentric) and caps. ASME B16.9 and EN 10253.</p>
+          <h4>Flanges</h4>
+          <p>Thickness, bolt circle, bolts, bolt holes, hub. ASME B16.5 class 150 to 2500, EN 1092-1 PN 6 to 40.</p>
+          <h4>Assembly</h4>
+          <p>Put the pieces together and see every dimension on one drawing for the chosen size.</p>
+          <h4>Reducer cutting</h4>
+          <p>Where to cut a concentric reducer to get a smaller one. One cut gives two reducers.</p>
+        </div></details>
+      <details class="alat pojava" id="heating"><summary><span class="br">04</span><h3>Flow and heating</h3><ul>
         <li>Pipe flow, heating networks, radiators, floor heating</li>
-        <li>Pressure test for water, oil and air</li></ul></div>
-      <div class="alat pojava"><span class="br">05</span><h3>Everyday tools</h3><ul>
+        <li>Pressure test for water, oil and air</li></ul><span class="vise"></span></summary>
+        <div class="detalji">
+          <h4>Pipe flow</h4>
+          <p>Build the line from pipe, elbows, reducers, tees and valves. Get velocity and pressure drop through the whole line.</p>
+          <h4>Heating circuit</h4>
+          <p>Heat output, flow, supply and return temperature. Recommended pipe size by velocity and noise limit.</p>
+          <h4>Radiators</h4>
+          <p>Output at your temperatures, or the size you need. Panel, sectional and towel rail.</p>
+          <h4>Floor heating</h4>
+          <p>Pipe spacing, loops, pipe length and floor output per EN 1264.</p>
+          <h4>Expansion vessel</h4>
+          <p>Vessel volume, pre-charge and fill pressure per EN 12828.</p>
+          <h4>Pressure test</h4>
+          <p>Water, oil, air or N₂. How much of the pressure drop comes from temperature and how much from a leak.</p>
+        </div></details>
+      <details class="alat pojava" id="everyday"><summary><span class="br">05</span><h3>Everyday tools</h3><ul>
         <li>Notes and bill of materials</li>
-        <li>Calculator, unit converter, work hours log</li></ul></div>
-      <div class="alat pro pojava"><span class="br">PRO</span><h3>MMMT Pro</h3><ul>
+        <li>Calculator, unit converter, work hours log</li></ul><span class="vise"></span></summary>
+        <div class="detalji">
+          <h4>Notes and bill of materials</h4>
+          <p>Notes from the job and a list of material and costs.</p>
+          <h4>Calculator and unit converter</h4>
+          <p>Converter for length, pressure, temperature, flow, torque, slope and more.</p>
+          <h4>Work hours</h4>
+          <p>Hours log, work statistics and a yearly calendar.</p>
+          <h4>Saved files</h4>
+          <p>Every exported PDF and report in one place.</p>
+        </div></details>
+      <details class="alat pro pojava" id="pro"><summary><span class="br">PRO</span><h3>MMMT Pro</h3><ul>
         <li>Pipe Bending 3D</li>
-        <li>Welding / Offsets 3D with cut list</li>
-        <li>No ads, one-time purchase</li></ul></div>
+        <li>Pipe Spool 3D with cut list</li>
+        <li>No ads, one-time purchase</li></ul><span class="vise"></span></summary>
+        <div class="detalji">
+          <h4>Pipe Bending 3D</h4>
+          <p>Enter the route point by point. Get length, bend angle and rotation of every bend for machine bending, with the whole pipe in 3D.</p>
+          <h4>Pipe Spool 3D</h4>
+          <p>Enter the route point by point. Get pipe cut lengths and the elbow list, root gap included.</p>
+          <h4>Bent offsets</h4>
+          <p>Offsets made with bent pipe instead of elbows.</p>
+          <h4>1:1 PDF templates</h4>
+          <p>Print wraparound templates at full size, ready to wrap around the pipe or mark on sheet metal.</p>
+          <p>No ads. One-time purchase, no subscription.</p>
+        </div></details>
     </div>
 
     <section class="trougao" id="trougao">
