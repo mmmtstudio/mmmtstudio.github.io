@@ -7,6 +7,17 @@
 <meta name="description" content="Pipefitter app for Android: rolling offsets, elbow cutting, wraparound templates, ASME and EN pipe dimensions. Free right triangle solver on this page.">
 <meta name="theme-color" content="#08111f">
 <link rel="canonical" href="https://mmmtstudio.github.io/">
+<!-- Kartica kad se link pošalje (Viber, WhatsApp, Facebook, X): Play naslovna slika, kao JPG da bude laka. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MMMT PipeWorks">
+<meta property="og:url" content="https://mmmtstudio.github.io/">
+<meta property="og:title" content="MMMT PipeWorks: Piping Tools">
+<meta property="og:description" content="Pipefitter app for Android: rolling offsets, elbow cutting, wraparound templates, pipe dimensions. Made by a pipe fitter.">
+<meta property="og:image" content="https://mmmtstudio.github.io/share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="MMMT PipeWorks: piping tools for pipe fitters">
+<meta name="twitter:card" content="summary_large_image">
 <!-- Opis za Google i AI pretrage. Kad aplikacija izađe na Play: dodati "installUrl" i "sameAs" sa Play linkom. -->
 <script type="application/ld+json">
 {
@@ -178,7 +189,8 @@
   .jedinice-mm .slike .in { opacity: 0; }
   @media (min-width: 1100px) { .slike { justify-content: center; } .slike figure { width: 160px; } }
 
-  .alati { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; padding: 30px 24px 10px; }
+  /* Najviše 3 u redu: šest kartica ide 3 + 3 (ili 2 + 2 + 2), a ne 4 + 2. */
+  .alati { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(280px, 30%), 1fr)); gap: 16px; padding: 30px 24px 10px; }
   .alat { position: relative; padding: 20px 22px 18px; border: 1.5px solid rgba(255,255,255,.4); background: rgba(8,17,31,.35); }
   .alat .br { position: absolute; top: -13px; left: 16px; padding: 0 8px; background: var(--nacrt); font: 700 14px var(--mono); color: var(--narandzasta); }
   .alat h3 { margin: 0 0 8px; font: 700 23px var(--naslov); text-transform: uppercase; letter-spacing: .8px; }
@@ -204,10 +216,11 @@
 
   /* Kartica se otvara na klik; tekst je u stranici i kad je zatvorena, pa ga pretrage čitaju. */
   .alati { align-items: start; }
-  .alat summary { display: block; list-style: none; cursor: pointer; }
+  .alat summary { display: flex; flex-direction: column; align-items: flex-start; list-style: none; cursor: pointer; }
   .alat summary::-webkit-details-marker { display: none; }
   .alat summary:focus-visible { outline: 2px solid var(--narandzasta); outline-offset: 6px; }
-  .alat .vise { display: inline-block; margin-top: 12px; font: 600 14px var(--mono); color: var(--narandzasta); letter-spacing: .5px; }
+  /* Zatvorene kartice su iste visine (visinu postavlja skripta), a „Details +" stoji na dnu svake. */
+  .alat .vise { display: inline-block; margin-top: auto; padding-top: 12px; font: 600 14px var(--mono); color: var(--narandzasta); letter-spacing: .5px; }
   .alat .vise::after { content: "Details +"; }
   .alat[open] .vise::after { content: "Close −"; }
   .alat summary:hover .vise { text-decoration: underline; text-underline-offset: 3px; }
@@ -870,6 +883,22 @@
     var jezik = (navigator.language || 'en-US').toUpperCase();
     postavi(/-(US|CA|LR)$/.test(jezik) ? 'in' : 'mm');
     dugmad.forEach(function (d) { d.addEventListener('click', function () { postavi(d.dataset.j); }); });
+
+    // Zatvorene kartice alata iste visine: visina najviše. Ide preko skripte, jer bi rastezanje
+    // reda kroz CSS razvuklo i susede kad se jedna kartica otvori. Na telefonu (jedna kolona) ne treba.
+    var kartice = document.querySelectorAll('.alat summary');
+    function izjednaciKartice() {
+      kartice.forEach(function (s) { s.style.minHeight = ''; });
+      var levo = {};
+      kartice.forEach(function (s) { levo[s.parentNode.offsetLeft] = true; });
+      if (Object.keys(levo).length < 2) return;
+      var max = 0;
+      kartice.forEach(function (s) { max = Math.max(max, s.offsetHeight); });
+      kartice.forEach(function (s) { s.style.minHeight = max + 'px'; });
+    }
+    izjednaciKartice();
+    window.addEventListener('resize', izjednaciKartice);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(izjednaciKartice);
 
     // Link koji vodi na #faq otvara skupljena pitanja.
     function otvoriFaq() { if (location.hash === '#faq') document.getElementById('faq-sve').open = true; }
