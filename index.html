@@ -62,6 +62,42 @@
       "description": "Enter any two values of a right triangle (sides or angles) and get the rest: sides, angles, area, perimeter and height on the hypotenuse. mm or inch, fractions accepted.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "publisher": { "@id": "https://mmmtstudio.github.io/#studio" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://mmmtstudio.github.io/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is PipeWorks free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The app is free, with ads, and most tools work without paying. Pipe Bending 3D, Pipe Spool 3D, bent offsets and 1:1 PDF templates need MMMT Pro: a one-time purchase, no subscription, that also removes the ads." } },
+        { "@type": "Question", "name": "What can PipeWorks calculate?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Pipe offsets and rolling offsets, parallel pipes, elbow cutting, wraparound templates for pipe and sheet metal, pipe and fitting dimensions, pipe flow, hydronic heating, radiators, floor heating, expansion vessels and pressure tests. Every result comes with a 2D or 3D drawing." } },
+        { "@type": "Question", "name": "Who made PipeWorks?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A pipe fitter, for pipe fitters, welders and installers. Enter the measurements you have on the job and get the cut lengths and marks you need. Published by MMMT Studio." } },
+        { "@type": "Question", "name": "Does it work in mm and inches? Which standards?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Both. Switch any time and the entered values convert. Pipe and fitting sizes follow ASME (B36.10, B36.19, B16.9, B16.5) and EN (EN 10220, EN 10253, EN 1092-1)." } },
+        { "@type": "Question", "name": "Do I need an account?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No account, no sign-up. Everything you enter stays on your phone." } },
+        { "@type": "Question", "name": "Does it work without internet?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. All calculations and drawings run on the phone. Internet is used only for ads and the Pro purchase." } },
+        { "@type": "Question", "name": "Which languages does it support?",
+          "acceptedAnswer": { "@type": "Answer", "text": "For now: English, Serbian, Bosnian, Croatian, German, Romanian, Spanish, French, Portuguese, Italian, Russian and Turkish. More will come with updates. Need another language? Write to us at mmmt.studio.support@gmail.com." } },
+        { "@type": "Question", "name": "Is there an iPhone version?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No, PipeWorks is for Android only. The triangle solver on this page works in any browser." } },
+        { "@type": "Question", "name": "Where can I download PipeWorks?",
+          "acceptedAnswer": { "@type": "Answer", "text": "PipeWorks is coming soon on Google Play." } },
+        { "@type": "Question", "name": "How do I calculate a pipe offset?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Travel is the offset divided by the sine of the elbow angle: T = H / sin α. Run = H / tan α. Pipe between elbows = T − 2 × take-out. Multipliers: 45° → T = 1.414 × H, 30° → T = 2 × H, 60° → T = 1.155 × H, 22.5° → T = 2.613 × H. In PipeWorks: Offsets, with a 3D drawing." } },
+        { "@type": "Question", "name": "How do I calculate a rolling offset?",
+          "acceptedAnswer": { "@type": "Answer", "text": "First find the true offset from the rise H and the roll B: true offset = √(H² + B²). Then T = true offset / sin α, and pipe between elbows = T − 2 × take-out. Roll θ = arctan(B / H), from vertical. In PipeWorks: Offsets, rolling offset, with a 3D drawing." } },
+        { "@type": "Question", "name": "How do I cut a 45° from a 90° elbow?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Measure three arcs from the end of the elbow, join the marks and cut. Outer: L = α × (R + D/2). Center: L = α × R. Inner: L = α × (R − D/2). R is the elbow radius, D the outside diameter, α the angle in radians (45° = 0.785). The same works for any angle up to 90°. In PipeWorks: Elbow cutting, EN and ASME elbows." } },
+        { "@type": "Question", "name": "What is elbow take-out?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The distance from the end of the elbow to the point where the centerlines cross: K = R × tan(α/2). For a 90° elbow K = R, for a 45° elbow K = 0.414 × R. Subtract it from center-to-center measurements to get the pipe cut length." } },
+        { "@type": "Question", "name": "How do I make a miter cut template?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Divide the pipe circumference into n equal parts: spacing = π × D / n. On each line mark the height of the cut above a base line: h = D/2 × (1 − cos φ) / tan α, φ = 360° × i / n, where α is the cut angle from the pipe axis. Join the points with a smooth curve, wrap the template around the pipe and scribe. For a 45° cut the step equals the pipe diameter. In PipeWorks: Wraparound templates, 1:1 PDF in Pro." } },
+        { "@type": "Question", "name": "How do I lay out flange bolt holes?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Angle between holes = 360° / n. Chord between hole centers = PCD × sin(180° / n). Scribe the bolt circle, mark the first hole and step around with dividers set to the chord. If the last one does not meet the first, spread the error over all of them." } }
+      ]
     }
   ]
 }
@@ -231,6 +267,33 @@
     .tr-panel { grid-template-columns: 1fr; gap: 10px; padding: 14px; }
     .tr-rez div { padding: 6px 8px; font-size: 13px; }
   }
+
+  /* ---------- PITANJA I ODGOVORI ---------- */
+  .faq { padding: 56px 24px 0; scroll-margin-top: 20px; }
+  .faq-lista { max-width: 820px; margin: 10px auto 0; }
+  /* Ceo FAQ je jedna traka; zatvoren tekst je i dalje u stranici, pa ga pretrage čitaju. */
+  .faq-sve > summary { display: block; list-style: none; cursor: pointer; text-align: center; }
+  .faq-sve > summary::-webkit-details-marker { display: none; }
+  .faq-sve > summary:focus-visible { outline: 2px solid var(--narandzasta); outline-offset: 6px; }
+  .faq-sve .vise2 { display: inline-block; margin-top: 10px; padding: 8px 20px; border: 1.5px solid var(--narandzasta); border-radius: 999px;
+    font: 600 15px var(--mono); color: var(--narandzasta); }
+  .faq-sve .vise2::after { content: "Show questions +"; }
+  .faq-sve[open] .vise2::after { content: "Hide −"; }
+  .faq-sve > summary:hover .vise2 { background: rgba(243,154,30,.12); }
+  .faq-grupa { margin: 28px 0 10px; font: 400 13px var(--mono); color: var(--kota); letter-spacing: 1px; text-transform: uppercase; }
+  .faq-st { margin-bottom: 10px; border: 1.5px solid rgba(255,255,255,.35); background: rgba(8,17,31,.35); }
+  .faq-st[open] { border-color: rgba(255,255,255,.7); background: rgba(8,17,31,.55); }
+  .faq-st summary { position: relative; display: block; list-style: none; cursor: pointer; padding: 14px 50px 14px 18px; font: 600 19px/1.35 Barlow, sans-serif; }
+  .faq-st summary::-webkit-details-marker { display: none; }
+  .faq-st summary::after { content: "+"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font: 700 22px var(--mono); color: var(--narandzasta); }
+  .faq-st[open] summary::after { content: "−"; }
+  .faq-st summary:focus-visible { outline: 2px solid var(--narandzasta); outline-offset: 3px; }
+  .faq-st .odg { padding: 0 18px 16px; color: var(--siv); font-size: 17px; }
+  .faq-st .odg p { margin: 0 0 8px; }
+  .faq-st .odg p:last-child { margin-bottom: 0; }
+  .faq-st .f { display: block; margin: 2px 0 8px; font: 400 15px/1.6 var(--mono); color: var(--kota); }
+  .faq-st .u-app { font-size: 15px; color: var(--narandzasta); }
+  @media (max-width: 760px) { .faq { padding: 46px 10px 0; } .faq-st summary { font-size: 18px; } }
 
   /* pojavljivanje pri listanju */
   .js .pojava { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
@@ -432,6 +495,64 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- Isti tekst stoji i u JSON-LD (FAQPage) u zaglavlju: menja se na oba mesta. -->
+    <section class="faq" id="faq">
+      <details class="faq-sve" id="faq-sve"><summary class="pojava"><h2>Questions and <em>answers</em></h2><span class="vise2"></span></summary>
+      <div class="faq-lista">
+        <h3 class="faq-grupa">About the app</h3>
+        <details class="faq-st"><summary>Is PipeWorks free?</summary><div class="odg">
+          <p>The app is free, with ads, and most tools work without paying. Pipe Bending 3D, Pipe Spool 3D, bent offsets and 1:1 PDF templates need MMMT Pro: a one-time purchase, no subscription, that also removes the ads.</p></div></details>
+        <details class="faq-st"><summary>What can PipeWorks calculate?</summary><div class="odg">
+          <p>Pipe offsets and rolling offsets, parallel pipes, elbow cutting, wraparound templates for pipe and sheet metal, pipe and fitting dimensions, pipe flow, hydronic heating, radiators, floor heating, expansion vessels and pressure tests. Every result comes with a 2D or 3D drawing.</p></div></details>
+        <details class="faq-st"><summary>Who made PipeWorks?</summary><div class="odg">
+          <p>A pipe fitter, for pipe fitters, welders and installers. Enter the measurements you have on the job and get the cut lengths and marks you need. Published by MMMT Studio.</p></div></details>
+        <details class="faq-st"><summary>Does it work in mm and inches? Which standards?</summary><div class="odg">
+          <p>Both. Switch any time and the entered values convert. Pipe and fitting sizes follow ASME (B36.10, B36.19, B16.9, B16.5) and EN (EN 10220, EN 10253, EN 1092-1).</p></div></details>
+        <details class="faq-st"><summary>Do I need an account?</summary><div class="odg">
+          <p>No account, no sign-up. Everything you enter stays on your phone.</p></div></details>
+        <details class="faq-st"><summary>Does it work without internet?</summary><div class="odg">
+          <p>Yes. All calculations and drawings run on the phone. Internet is used only for ads and the Pro purchase.</p></div></details>
+        <details class="faq-st"><summary>Which languages does it support?</summary><div class="odg">
+          <p>For now: English, Serbian, Bosnian, Croatian, German, Romanian, Spanish, French, Portuguese, Italian, Russian and Turkish. More will come with updates.</p>
+          <p>Need another language? Write to us at <a href="mailto:mmmt.studio.support@gmail.com">mmmt.studio.support@gmail.com</a>.</p></div></details>
+        <details class="faq-st"><summary>Is there an iPhone version?</summary><div class="odg">
+          <p>No, PipeWorks is for Android only. The <a href="#trougao">triangle solver</a> on this page works in any browser.</p></div></details>
+        <details class="faq-st"><summary>Where can I download PipeWorks?</summary><div class="odg">
+          <p>PipeWorks is coming soon on Google Play.</p></div></details>
+
+        <h3 class="faq-grupa">On the job</h3>
+        <details class="faq-st"><summary>How do I calculate a pipe offset?</summary><div class="odg">
+          <p>Travel is the offset divided by the sine of the elbow angle. Subtract the take-out of both elbows to get the pipe cut length.</p>
+          <span class="f">T = H / sin α<br>Run = H / tan α<br>Pipe between elbows = T − 2 × take-out</span>
+          <p>Multipliers: 45° → T = 1.414 × H, 30° → T = 2 × H, 60° → T = 1.155 × H, 22.5° → T = 2.613 × H.</p>
+          <p class="u-app">In PipeWorks: Offsets, with a 3D drawing.</p></div></details>
+        <details class="faq-st"><summary>How do I calculate a rolling offset?</summary><div class="odg">
+          <p>First find the true offset from the rise H and the roll B, then work it like a simple offset.</p>
+          <span class="f">True offset = √(H² + B²)<br>T = true offset / sin α<br>Pipe between elbows = T − 2 × take-out<br>Roll θ = arctan(B / H), from vertical</span>
+          <p class="u-app">In PipeWorks: Offsets, rolling offset, with a 3D drawing.</p></div></details>
+        <details class="faq-st"><summary>How do I cut a 45° from a 90° elbow?</summary><div class="odg">
+          <p>Measure three arcs from the end of the elbow, join the marks and cut. R is the elbow radius, D the outside diameter, α the angle in radians (45° = 0.785).</p>
+          <span class="f">Outer: L = α × (R + D/2)<br>Center: L = α × R<br>Inner: L = α × (R − D/2)</span>
+          <p>The same works for any angle up to 90°.</p>
+          <p class="u-app">In PipeWorks: Elbow cutting, EN and ASME elbows.</p></div></details>
+        <details class="faq-st"><summary>What is elbow take-out?</summary><div class="odg">
+          <p>The distance from the end of the elbow to the point where the centerlines cross. Subtract it from center-to-center measurements to get the pipe cut length.</p>
+          <span class="f">K = R × tan(α/2)</span>
+          <p>For a 90° elbow K = R, for a 45° elbow K = 0.414 × R.</p>
+          <p class="u-app">In PipeWorks: Offsets and Parallel pipes.</p></div></details>
+        <details class="faq-st"><summary>How do I make a miter cut template?</summary><div class="odg">
+          <p>Divide the pipe circumference into n equal parts. On each line mark the height of the cut above a base line, join the points with a smooth curve, wrap the template around the pipe and scribe.</p>
+          <span class="f">Spacing = π × D / n<br>h = D/2 × (1 − cos φ) / tan α,  φ = 360° × i / n</span>
+          <p>α is the cut angle from the pipe axis. For a 45° cut the step equals the pipe diameter.</p>
+          <p class="u-app">In PipeWorks: Wraparound templates, 1:1 PDF in Pro.</p></div></details>
+        <details class="faq-st"><summary>How do I lay out flange bolt holes?</summary><div class="odg">
+          <p>Scribe the bolt circle, mark the first hole and step around with dividers set to the chord between holes. If the last one does not meet the first, spread the error over all of them.</p>
+          <span class="f">Angle between holes = 360° / n<br>Chord = PCD × sin(180° / n)</span>
+          <p class="u-app">In PipeWorks: Flange bolt holes, and flange dimensions per ASME B16.5 and EN 1092-1.</p></div></details>
+      </div>
+      </details>
     </section>
 
     <ul class="cinjenice pojava">
@@ -749,6 +870,11 @@
     var jezik = (navigator.language || 'en-US').toUpperCase();
     postavi(/-(US|CA|LR)$/.test(jezik) ? 'in' : 'mm');
     dugmad.forEach(function (d) { d.addEventListener('click', function () { postavi(d.dataset.j); }); });
+
+    // Link koji vodi na #faq otvara skupljena pitanja.
+    function otvoriFaq() { if (location.hash === '#faq') document.getElementById('faq-sve').open = true; }
+    otvoriFaq();
+    window.addEventListener('hashchange', otvoriFaq);
 
     var delovi = document.querySelectorAll('.pojava');
     if (!('IntersectionObserver' in window)) { delovi.forEach(function (e) { e.classList.add('vidljivo'); }); return; }
