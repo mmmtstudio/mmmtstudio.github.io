@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="500">
 <meta property="og:image:alt" content="MMMT PipeWorks: piping tools for pipe fitters">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Opis za Google i AI pretrage. Kad aplikacija izađe na Play: dodati "installUrl" i "sameAs" sa Play linkom. -->
+<!-- Opis za Google i AI pretrage. Play link stoji u "installUrl" i "sameAs" (aplikacija javna od 2026-11-30). -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,6 +37,8 @@
       "name": "MMMT PipeWorks: Piping Tools",
       "alternateName": "PipeWorks",
       "url": "https://mmmtstudio.github.io/",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.mmmtpro.app",
+      "sameAs": ["https://play.google.com/store/apps/details?id=com.mmmtpro.app"],
       "image": "https://mmmtstudio.github.io/icon.png",
       "operatingSystem": "Android",
       "applicationCategory": "UtilitiesApplication",
@@ -95,7 +97,7 @@
         { "@type": "Question", "name": "Is there an iPhone version?",
           "acceptedAnswer": { "@type": "Answer", "text": "No, PipeWorks is for Android only. The triangle solver on this page works in any browser." } },
         { "@type": "Question", "name": "Where can I download PipeWorks?",
-          "acceptedAnswer": { "@type": "Answer", "text": "PipeWorks is coming soon on Google Play." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "On Google Play: https://play.google.com/store/apps/details?id=com.mmmtpro.app" } },
         { "@type": "Question", "name": "How do I calculate a pipe offset?",
           "acceptedAnswer": { "@type": "Answer", "text": "Travel is the offset divided by the sine of the elbow angle: T = H / sin α. Run = H / tan α. Pipe between elbows = T − 2 × take-out. Multipliers: 45° → T = 1.414 × H, 30° → T = 2 × H, 60° → T = 1.155 × H, 22.5° → T = 2.613 × H. In PipeWorks: Offsets, with a 3D drawing." } },
         { "@type": "Question", "name": "How do I calculate a rolling offset?",
@@ -155,8 +157,9 @@
   .kota span { position: absolute; left: 50%; top: 1px; transform: translateX(-50%); padding: 0 10px; background: var(--noc);
     font: 400 14px var(--mono); color: var(--kota); white-space: nowrap; }
   .uvod { margin: 0; color: var(--siv); font-size: 19px; }
-  .uskoro { display: inline-block; margin-top: 30px; padding: 12px 24px; border-radius: 10px; background: var(--narandzasta);
-    color: #1a1205; font: 700 19px var(--naslov); letter-spacing: 1.2px; text-transform: uppercase; }
+  .na-play { display: inline-block; margin-top: 30px; padding: 12px 24px; border-radius: 10px; background: var(--narandzasta);
+    color: #1a1205; font: 700 19px var(--naslov); letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none; }
+  .na-play:hover, .na-play:focus-visible { filter: brightness(1.08); }
 
   /* ---------- NACRT ---------- */
   .nacrt { position: relative; background-color: var(--nacrt);
@@ -345,7 +348,7 @@
       <h1>Measure on site. <em>Cut</em> right the first time.</h1>
       <div class="kota"><span>OFFSETS · ELBOWS · TEMPLATES</span></div>
       <p class="uvod">Cut lengths, angles and wraparound templates with a drawing of every piece. Made by a pipe fitter for pipe fitters, welders and installers.</p>
-      <span class="uskoro">Coming soon on Google Play</span>
+      <a class="na-play" href="https://play.google.com/store/apps/details?id=com.mmmtpro.app">Get it on Google Play</a>
     </div>
   </div>
 </header>
@@ -533,7 +536,7 @@
         <details class="faq-st"><summary>Is there an iPhone version?</summary><div class="odg">
           <p>No, PipeWorks is for Android only. The <a href="#trougao">triangle solver</a> on this page works in any browser.</p></div></details>
         <details class="faq-st"><summary>Where can I download PipeWorks?</summary><div class="odg">
-          <p>PipeWorks is coming soon on Google Play.</p></div></details>
+          <p>On <a href="https://play.google.com/store/apps/details?id=com.mmmtpro.app">Google Play</a>.</p></div></details>
 
         <h3 class="faq-grupa">On the job</h3>
         <details class="faq-st"><summary>How do I calculate a pipe offset?</summary><div class="odg">
