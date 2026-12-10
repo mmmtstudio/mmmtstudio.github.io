@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MMMT PipeWorks: Piping Tools</title>
+<title>PipeWorks: Pipe Fitter Tools</title>
 <meta name="description" content="Pipefitter app for Android: rolling offsets, elbow cutting, wraparound templates, ASME and EN pipe dimensions. Free right triangle solver on this page.">
 <meta name="theme-color" content="#08111f">
 <link rel="canonical" href="https://mmmtstudio.github.io/">
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MMMT PipeWorks">
 <meta property="og:url" content="https://mmmtstudio.github.io/">
-<meta property="og:title" content="MMMT PipeWorks: Piping Tools">
+<meta property="og:title" content="PipeWorks: Pipe Fitter Tools">
 <meta property="og:description" content="Pipefitter app for Android: rolling offsets, elbow cutting, wraparound templates, pipe dimensions. Made by a pipe fitter.">
 <meta property="og:image" content="https://mmmtstudio.github.io/share.jpg">
 <meta property="og:image:width" content="1024">
@@ -34,7 +34,7 @@
     {
       "@type": "MobileApplication",
       "@id": "https://mmmtstudio.github.io/#app",
-      "name": "MMMT PipeWorks: Piping Tools",
+      "name": "PipeWorks: Pipe Fitter Tools",
       "alternateName": "PipeWorks",
       "url": "https://mmmtstudio.github.io/",
       "installUrl": "https://play.google.com/store/apps/details?id=com.mmmtpro.app",
@@ -59,7 +59,7 @@
         "Notes, bill of materials, unit converter, work hours log",
         "Pro: Pipe Bending 3D, Pipe Spool 3D with cut list, bent offsets, 1:1 PDF templates"
       ],
-      "inLanguage": ["en", "sr", "bs", "hr", "de", "ro", "es", "fr", "pt", "it", "ru", "tr"],
+      "inLanguage": ["en", "sr", "bs", "hr", "de", "ro", "es", "fr", "pt", "it", "ru", "tr", "pl", "hu", "nl"],
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "author": { "@id": "https://mmmtstudio.github.io/#studio" },
       "publisher": { "@id": "https://mmmtstudio.github.io/#studio" }
@@ -93,7 +93,7 @@
         { "@type": "Question", "name": "Does it work without internet?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. All calculations and drawings run on the phone. Internet is used only for ads and the Pro purchase." } },
         { "@type": "Question", "name": "Which languages does it support?",
-          "acceptedAnswer": { "@type": "Answer", "text": "For now: English, Serbian, Bosnian, Croatian, German, Romanian, Spanish, French, Portuguese, Italian, Russian and Turkish. More will come with updates. Need another language? Write to us at mmmt.studio.support@gmail.com." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "For now: English, Serbian, Bosnian, Croatian, German, Romanian, Spanish, French, Portuguese, Italian, Russian, Turkish, Polish, Hungarian and Dutch. More will come with updates. Need another language? Write to us at mmmt.studio.support@gmail.com." } },
         { "@type": "Question", "name": "Is there an iPhone version?",
           "acceptedAnswer": { "@type": "Answer", "text": "No, PipeWorks is for Android only. The triangle solver on this page works in any browser." } },
         { "@type": "Question", "name": "Where can I download PipeWorks?",
@@ -157,9 +157,18 @@
   .kota span { position: absolute; left: 50%; top: 1px; transform: translateX(-50%); padding: 0 10px; background: var(--noc);
     font: 400 14px var(--mono); color: var(--kota); white-space: nowrap; }
   .uvod { margin: 0; color: var(--siv); font-size: 19px; }
-  .na-play { display: inline-block; margin-top: 30px; padding: 12px 24px; border-radius: 10px; background: var(--narandzasta);
-    color: #1a1205; font: 700 19px var(--naslov); letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none; }
-  .na-play:hover, .na-play:focus-visible { filter: brightness(1.08); }
+  /* Dugme mora da izgleda kao dugme: velika pilula, ikona Play, strelica, senka i tanak sjaj koji pulsira.
+     Ljudi stižu sa Instagrama pa im je ovo jedino što treba da vide. */
+  .na-play { display: inline-flex; align-items: center; gap: 12px; margin-top: 30px; padding: 17px 30px 17px 26px; border-radius: 999px;
+    background: var(--narandzasta); color: #1a1205; font: 700 22px var(--naslov); letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none;
+    box-shadow: 0 6px 0 #a8610a, 0 12px 26px rgba(0,0,0,.45); transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    animation: sjaj 2.6s ease-in-out infinite; }
+  .na-play svg { width: 26px; height: 26px; flex: none; }
+  .na-play:hover, .na-play:focus-visible { filter: brightness(1.1); }
+  .na-play:active { transform: translateY(5px); box-shadow: 0 1px 0 #a8610a, 0 4px 10px rgba(0,0,0,.45); animation: none; }
+  @keyframes sjaj { 0%, 100% { outline: 0 solid rgba(243,154,30,.0); } 50% { outline: 9px solid rgba(243,154,30,.22); } }
+  @media (prefers-reduced-motion: reduce) { .na-play { animation: none; } }
+  @media (max-width: 560px) { .na-play { display: flex; justify-content: center; width: 100%; box-sizing: border-box; font-size: 17px; letter-spacing: .5px; gap: 10px; padding: 18px 12px; white-space: nowrap; } .na-play svg { width: 22px; height: 22px; } }
 
   /* ---------- NACRT ---------- */
   .nacrt { position: relative; background-color: var(--nacrt);
@@ -200,6 +209,21 @@
   .alat ul { margin: 0; padding-left: 18px; color: var(--siv); font-size: 17px; }
   .alat li { margin: 3px 0; }
   .alat.pro { border-color: var(--narandzasta); }
+  /* Isečak crteža iz aplikacije u pozadini kartice. Visina je fiksna i pri dnu bledi, da kartica
+     ne menja izgled kad se otvori. Slika je "in" varijanta: u pozadini se brojevi ne čitaju. */
+  .alat::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 270px; z-index: 0; pointer-events: none;
+    background: var(--sl) var(--poz, 50% 50%) / var(--zum, 190%) auto no-repeat; opacity: .16;
+    -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
+  .alat summary, .alat .detalji { position: relative; z-index: 1; }
+  .alat summary ul { color: #e3eaf5; text-shadow: 0 1px 3px rgba(8,17,31,.9); }
+  .alat summary h3 { text-shadow: 0 1px 4px rgba(8,17,31,.9); }
+  .alat .br { z-index: 2; }
+  #offsets { --sl: url(in_02_etaza.jpg); --poz: 60% 92%; --zum: 170%; }
+  #elbows { --sl: url(in_04_grana.jpg); --poz: 45% 22%; --zum: 190%; }
+  #dimensions { --sl: url(in_06_koleno.jpg); --poz: 50% 76%; --zum: 190%; }
+  #heating { --sl: url(in_07_grejanje.jpg); --poz: 50% 37%; --zum: 190%; }
+  #everyday { --sl: url(in_06_koleno.jpg); --poz: 8% 66%; --zum: 190%; }
+  #pro { --sl: url(in_03_varenje.jpg); --poz: 70% 55%; --zum: 190%; }
 
   .cinjenice { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; margin: 34px 0 0; padding: 0 24px; list-style: none;
     font: 400 15px var(--mono); color: var(--kota); }
@@ -348,7 +372,7 @@
       <h1>Measure on site. <em>Cut</em> right the first time.</h1>
       <div class="kota"><span>OFFSETS · ELBOWS · TEMPLATES</span></div>
       <p class="uvod">Cut lengths, angles and wraparound templates with a drawing of every piece. Made by a pipe fitter for pipe fitters, welders and installers.</p>
-      <a class="na-play" href="https://play.google.com/store/apps/details?id=com.mmmtpro.app">Get it on Google Play</a>
+      <a class="na-play" href="https://play.google.com/store/apps/details?id=com.mmmtpro.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8a.9.9 0 0 0 1.35.78l16-9.4a.9.9 0 0 0 0-1.56l-16-9.4A.9.9 0 0 0 4 2.6z"/></svg>Get it on Google Play</a>
     </div>
   </div>
 </header>
@@ -415,7 +439,7 @@
           </ul>
           <p>Pro prints every template 1:1 as a PDF.</p>
         </div></details>
-      <details class="alat pojava" id="dimensions"><summary><span class="br">03</span><h3>Dimensions</h3><ul>
+      <details class="alat pojava" id="dimensions"><summary><span class="br">03</span><h3>Pipe Data</h3><ul>
         <li>Pipe, elbow, tee, reducer, cap, flange</li>
         <li>EN and ASME standards</li></ul><span class="vise"></span></summary>
         <div class="detalji">
@@ -531,7 +555,7 @@
         <details class="faq-st"><summary>Does it work without internet?</summary><div class="odg">
           <p>Yes. All calculations and drawings run on the phone. Internet is used only for ads and the Pro purchase.</p></div></details>
         <details class="faq-st"><summary>Which languages does it support?</summary><div class="odg">
-          <p>For now: English, Serbian, Bosnian, Croatian, German, Romanian, Spanish, French, Portuguese, Italian, Russian and Turkish. More will come with updates.</p>
+          <p>For now: English, Serbian, Bosnian, Croatian, German, Romanian, Spanish, French, Portuguese, Italian, Russian, Turkish, Polish, Hungarian and Dutch. More will come with updates.</p>
           <p>Need another language? Write to us at <a href="mailto:mmmt.studio.support@gmail.com">mmmt.studio.support@gmail.com</a>.</p></div></details>
         <details class="faq-st"><summary>Is there an iPhone version?</summary><div class="odg">
           <p>No, PipeWorks is for Android only. The <a href="#trougao">triangle solver</a> on this page works in any browser.</p></div></details>
@@ -574,12 +598,12 @@
     <ul class="cinjenice pojava">
       <li>No account, no sign-up</li>
       <li>Data stays on your phone</li>
-      <li>12 languages</li>
+      <li>15 languages</li>
     </ul>
 
     <footer class="zaglavlje pojava">
       <div><b>DRAWN BY</b>MMMT Studio</div>
-      <div><b>TITLE</b>PipeWorks: Piping Tools</div>
+      <div><b>TITLE</b>PipeWorks: Pipe Fitter Tools</div>
       <div><b>CONTACT</b><a href="mailto:mmmt.studio.support@gmail.com">mmmt.studio.support@gmail.com</a></div>
       <div><b>PRIVACY</b><a href="https://sites.google.com/view/mmmtstudio/privacy">Privacy Policy</a></div>
       <div><b>TERMS</b><a href="https://sites.google.com/view/mmmtstudio/terms">Terms of Use</a></div>
